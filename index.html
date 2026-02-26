@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博弈游戏网站 - 首页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    博弈游戏
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">首页</a></li>
+                    <li><a href="register.html" class="nav-link">注册</a></li>
+                    <li><a href="personal.html" class="nav-link">个人中心</a></li>
+                    <li><a href="boxed-pigs-game.html" class="nav-link">大猪怕小猪</a></li>
+                    <li><a href="hawk-dove-game.html" class="nav-link">鹰鸽游戏</a></li>
+                    <li><a href="section.html" class="nav-link">社交互惠量表</a></li>
+                </ul>
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay">未登录</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首页内容 -->
+    <section id="home">
+        <div class="container">
+            <div class="hero">
+                <h2>欢迎来到博弈游戏世界</h2>
+                <p>在这里，您可以体验经典博弈论游戏，理解策略选择与互动决策的奥秘。通过游戏积累积分，兑换丰厚奖励！</p>
+                <a href="register.html" class="btn btn-primary">立即注册开始游戏</a>
+            </div>
+            
+            <div class="page-header">
+                <h1>选择游戏</h1>
+                <p>体验不同博弈情境，挑战您的策略思维</p>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-img pigs-img"></div>
+                    <div class="game-content">
+                        <h3>大猪怕小猪</h3>
+                        <p>经典的智猪博弈游戏，体验大小猪之间的策略互动。您将扮演大猪或小猪，通过选择是否按下按钮来获取食物。</p>
+                        <a href="boxed-pigs-game.html" class="btn">开始游戏</a>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-img hawk-dove-img"></div>
+                    <div class="game-content">
+                        <h3>鹰鸽游戏</h3>
+                        <p>冲突与合作并存的博弈游戏。您将扮演老鹰或鸽子，选择强硬或温和的策略来获取食物，避免受伤。</p>
+                        <a href="hawk-dove-game.html" class="btn">开始游戏</a>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-img survey-img"></div>
+                    <div class="game-content">
+                        <h3>社交互惠量表</h3>
+                        <p>社交互惠反应量表（SRRS），用于评估儿童的社交互惠能力，帮助了解孩子的社交发展状况。</p>
+                        <a href="section.html" class="btn btn-success">开始评估</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i> 原神之家
+                </div>
+                <div class="copyright">
+                    &copy; 组员：项郑尹常、潘梓轩、易靖坤、黄日祥、周博
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="game.js"></script>
+    <script>
+        // 页面加载时更新用户状态
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserStatus();
+            
+            // 设置导航栏激活状态
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

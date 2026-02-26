@@ -1,0 +1,273 @@
+[file name]: boxed-pigs-game.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博弈游戏网站 - 大猪怕小猪游戏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    博弈游戏
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">首页</a></li>
+                    <li><a href="register.html" class="nav-link">注册</a></li>
+                    <li><a href="personal.html" class="nav-link">个人中心</a></li>
+                    <li><a href="boxed-pigs-game.html" class="nav-link active">大猪怕小猪</a></li>
+                    <li><a href="hawk-dove-game.html" class="nav-link">鹰鸽游戏</a></li>
+                    <li><a href="section.html" class="nav-link">社交互惠量表</a></li>
+                </ul>
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay">未登录</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 游戏内容 -->
+    <section id="pigs-game">
+        <div class="container">
+            <div class="page-header">
+                <h1>大猪怕小猪游戏</h1>
+                <p>智猪博弈：大猪和小猪的策略选择</p>
+            </div>
+            
+            <div class="game-instructions">
+                <h3><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                <p>猪圈中关着一大一小的猪，主人为了让两头爱睡的猪多运动，在猪圈的山丘上设计一个按钮，可以控制猪食槽中的食物。只要有一头猪按下按钮后就有10单位的猪食从山丘上滚下进入食槽，大猪和小猪都可以吃到食物。但是爬上山丘按下按钮要消耗2单位猪食的能量。</p>
+                <p><strong>游戏规则：</strong>大猪食量大（吃9单位），小猪食量小（吃4单位）。两头猪都有两种选择：按下按钮后跑到猪食槽，或者直接在山丘下的猪食槽处等待其它猪按下按钮。</p>
+            </div>
+            
+            <!-- 游戏模式选择 -->
+            <div class="mode-selector" style="margin-bottom: 30px;">
+                <button class="mode-btn active" data-mode="pvp">
+                    <i class="fas fa-users"></i> 玩家对战
+                </button>
+                <button class="mode-btn" data-mode="pve">
+                    <i class="fas fa-robot"></i> 人机对战
+                </button>
+            </div>
+            
+            <!-- 在游戏模式选择部分之后，游戏区域之前添加回合模式选择 -->
+            <div class="rounds-selector card" style="margin-bottom: 20px;">
+                <label>选择游戏回合：</label>
+                <div class="rounds-buttons">
+                    <button class="round-btn active" data-rounds="1">1回合</button>
+                    <button class="round-btn" data-rounds="3">3回合</button>
+                    <button class="round-btn" data-rounds="5">5回合</button>
+                    <button class="round-btn" data-rounds="10">10回合</button>
+                </div>
+                <div style="margin-left: auto;">
+                    <span>当前模式：<span id="currentMode">玩家对战</span></span>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <div class="player-section">
+                    <div class="player-header">
+                        <div class="player-icon player1-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div>
+                            <h3>大猪 (玩家A)</h3>
+                            <p>食量大，消耗能量多</p>
+                        </div>
+                    </div>
+                    
+                    <h4>选择您的策略：</h4>
+                    <div class="controls">
+                        <button class="control-btn" data-choice="press" data-player="big">
+                            <i class="fas fa-running"></i> 按下按钮
+                        </button>
+                        <button class="control-btn" data-choice="wait" data-player="big">
+                            <i class="fas fa-bed"></i> 等待
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <p><strong>策略说明：</strong></p>
+                        <ul>
+                            <li>按下按钮：消耗2单位能量，然后跑到食槽</li>
+                            <li>等待：不消耗能量，在食槽处等待</li>
+                        </ul>
+                    </div>
+                </div>
+            
+                
+                <div class="player-section">
+                    <div class="player-header">
+                        <div class="player-icon player2-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div>
+                            <h3 id="smallPigTitle">小猪 (玩家B)</h3>
+                            <p id="smallPigDesc">食量小，消耗能量少</p>
+                        </div>
+                    </div>
+                    
+                    <h4 id="smallPigChoiceTitle">选择您的策略：</h4>
+                    <div class="controls" id="smallPigControls">
+                        <button class="control-btn" data-choice="press" data-player="small">
+                            <i class="fas fa-running"></i> 按下按钮
+                        </button>
+                        <button class="control-btn" data-choice="wait" data-player="small">
+                            <i class="fas fa-bed"></i> 等待
+                        </button>
+                    </div>
+                    
+                    <div id="aiInfo" style="display: none; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px;">
+                        <p><strong><i class="fas fa-robot"></i> AI策略：</strong></p>
+                        <p>电脑AI会根据博弈论原理做出最优选择。在智猪博弈中，小猪的最优策略通常是等待。</p>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <p><strong>策略说明：</strong></p>
+                        <ul>
+                            <li>按下按钮：消耗2单位能量，然后跑到食槽</li>
+                            <li>等待：不消耗能量，在食槽处等待</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            <!-- 在游戏结果区域中，修改按钮区域和添加回合信息 -->
+            <div class="result-area">
+                <div class="result-box">
+                    <h3>游戏结果</h3>
+                    
+                    <!-- 回合信息显示 -->
+                    <div class="round-info" id="roundInfo">
+                        第 <span id="currentRound">1</span> / <span id="totalRounds">1</span> 回合
+                    </div>
+                    
+                    <div class="result-display" id="pigsResult">
+                        请两位玩家分别选择策略
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score">
+                            大猪得分: <span id="bigPigScore">0</span>
+                        </div>
+                        <div class="score">
+                            小猪得分: <span id="smallPigScore">0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 总分统计 -->
+                    <div class="total-scores" id="totalScores" style="display: none;">
+                        <div class="total-score-item">
+                            <div class="label">大猪总分</div>
+                            <div class="value" id="bigPigTotal">0</div>
+                        </div>
+                        <div class="total-score-item">
+                            <div class="label">小猪总分</div>
+                            <div class="value" id="smallPigTotal">0</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 获胜者显示 -->
+                    <div class="winner-display" id="winnerDisplay"></div>
+                    
+                    <!-- 回合历史记录 -->
+                    <div class="round-history" id="roundHistory" style="display: none;">
+                        <h4>回合记录</h4>
+                        <div id="roundHistoryList"></div>
+                    </div>
+                    
+                    <!-- 游戏控制按钮组 -->
+                    <div class="game-controls">
+                        <button id="playPigsBtn" class="btn">确认选择并查看结果</button>
+                        <button id="playPigsAIBtn" class="btn btn-primary" style="display: none;">与电脑对战</button>
+                        <button id="nextRoundBtn" class="btn btn-success" style="display: none;">下一回合</button>
+                        <button id="resetPigsBtn" class="btn btn-primary">重新开始</button>
+                    </div>
+                    
+                    <div id="aiThinking" style="display: none; margin-top: 20px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                        <p><i class="fas fa-brain"></i> AI正在思考中...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payoff-matrix card">
+                <h3>大猪怕小猪游戏报酬矩阵</h3>
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th colspan="2">小猪 (玩家B)</th>
+                        </tr>
+                        <tr>
+                            <th>大猪 (玩家A)</th>
+                            <th>按钮</th>
+                            <th>等待</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>按钮</strong></td>
+                            <td>5, 1</td>
+                            <td>4, 4</td>
+                        </tr>
+                        <tr>
+                            <td><strong>等待</strong></td>
+                            <td>9, -1</td>
+                            <td>0, 0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i> 原神之家
+                </div>
+                <div class="copyright">
+                    &copy; 组员：项郑尹常、潘梓轩、易靖坤、黄日祥、周博
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="game.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserStatus();
+            
+            // 设置导航栏激活状态
+            const currentPage = window.location.pathname.split('/').pop() || 'boxed-pigs-game.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 大猪怕小猪游戏逻辑
+            setupPigsGame();
+        });
+    </script>
+</body>
+</html>
+[file content end]

@@ -1,0 +1,267 @@
+[file name]: hawk-dove-game.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博弈游戏网站 - 鹰鸽游戏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    博弈游戏
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">首页</a></li>
+                    <li><a href="register.html" class="nav-link">注册</a></li>
+                    <li><a href="personal.html" class="nav-link">个人中心</a></li>
+                    <li><a href="boxed-pigs-game.html" class="nav-link">大猪怕小猪</a></li>
+                    <li><a href="hawk-dove-game.html" class="nav-link active">鹰鸽游戏</a></li>
+                    <li><a href="section.html" class="nav-link">社交互惠量表</a></li>
+                </ul>
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay">未登录</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 游戏内容 -->
+    <section id="hawk-dove-game">
+        <div class="container">
+            <div class="page-header">
+                <h1>鹰鸽游戏</h1>
+                <p>冲突与合作：老鹰与鸽子的策略选择</p>
+            </div>
+            
+            <div class="game-instructions">
+                <h3><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                <p>两只动物同时发现了一份食物，双方都有两种策略：强硬（鹰）或温和（鸽）。强硬策略可能获得更多食物但可能受伤，温和策略可能分享食物但可能一无所获。</p>
+                <p><strong>游戏模式：</strong>选择不同的游戏模式，体验不同情况下的策略选择。</p>
+            </div>
+            
+            <!-- 对战模式选择 -->
+            <div class="mode-selector" style="margin-bottom: 20px;">
+                <button class="mode-btn active" data-mode="pvp">
+                    <i class="fas fa-users"></i> 玩家对战
+                </button>
+                <button class="mode-btn" data-mode="pve">
+                    <i class="fas fa-robot"></i> 人机对战
+                </button>
+            </div>
+            
+            <div class="rounds-selector card" style="margin-bottom: 20px;">
+                <label>选择游戏回合：</label>
+                <div class="rounds-buttons">
+                    <button class="round-btn active" data-rounds="1">1回合</button>
+                    <button class="round-btn" data-rounds="3">3回合</button>
+                    <button class="round-btn" data-rounds="5">5回合</button>
+                    <button class="round-btn" data-rounds="10">10回合</button>
+                </div>
+                <div style="margin-left: auto;">
+                    <span>当前模式：<span id="currentMode">玩家对战</span></span>
+                </div>
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="low-injury">受伤损失小于食物报酬</button>
+                <button class="mode-btn" data-mode="high-injury">受伤损失大于食物报酬</button>
+            </div>
+            
+            <div class="game-area">
+                <div class="player-section">
+                    <div class="player-header">
+                        <div class="player-icon player1-icon">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <div>
+                            <h3>老鹰 (玩家A)</h3>
+                            <p>强硬的竞争者</p>
+                        </div>
+                    </div>
+                    
+                    <h4>选择您的策略：</h4>
+                    <div class="controls">
+                        <button class="control-btn" data-choice="hawk" data-player="hawk">
+                            <i class="fas fa-fist-raised"></i> 硬策略 (鹰)
+                        </button>
+                        <button class="control-btn" data-choice="dove" data-player="hawk">
+                            <i class="fas fa-dove"></i> 软策略 (鸽)
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <p><strong>策略说明：</strong></p>
+                        <ul>
+                            <li>硬策略（鹰）：试图独占食物，可能受伤</li>
+                            <li>软策略（鸽）：愿意分享食物，避免受伤</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="player-section">
+                    <div class="player-header">
+                        <div class="player-icon player2-icon">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                        <div>
+                            <h3 id="doveTitle">鸽子 (玩家B)</h3>
+                            <p id="doveDesc">温和的竞争者</p>
+                        </div>
+                    </div>
+                    
+                    <h4 id="doveChoiceTitle">选择您的策略：</h4>
+                    <div class="controls" id="doveControls">
+                        <button class="control-btn" data-choice="hawk" data-player="dove">
+                            <i class="fas fa-fist-raised"></i> 硬策略 (鹰)
+                        </button>
+                        <button class="control-btn" data-choice="dove" data-player="dove">
+                            <i class="fas fa-dove"></i> 软策略 (鸽)
+                        </button>
+                    </div>
+                    
+                    <div id="aiInfo" style="display: none; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px;">
+                        <p><strong><i class="fas fa-robot"></i> AI策略：</strong></p>
+                        <p>电脑AI会根据博弈论原理做出最优选择。在鹰鸽博弈中，AI会根据当前游戏模式采用混合策略。</p>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <p><strong>策略说明：</strong></p>
+                        <ul>
+                            <li>硬策略（鹰）：试图争夺食物，可能受伤</li>
+                            <li>软策略（鸽）：愿意分享食物，避免受伤</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            <!-- 在游戏结果区域中，修改按钮区域和添加回合信息 -->
+            <div class="result-area">
+                <div class="result-box">
+                    <h3>游戏结果</h3>
+                    
+                    <!-- 回合信息显示 -->
+                    <div class="round-info" id="roundInfo">
+                        第 <span id="currentRound">1</span> / <span id="totalRounds">1</span> 回合
+                    </div>
+                    
+                    <div class="result-display" id="hawkDoveResult">
+                        请两位玩家分别选择策略
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score">
+                            老鹰得分: <span id="hawkScore">0</span>
+                        </div>
+                        <div class="score">
+                            鸽子得分: <span id="doveScore">0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 总分统计 -->
+                    <div class="total-scores" id="totalScores" style="display: none;">
+                        <div class="total-score-item">
+                            <div class="label">老鹰总分</div>
+                            <div class="value" id="hawkTotal">0</div>
+                        </div>
+                        <div class="total-score-item">
+                            <div class="label">鸽子总分</div>
+                            <div class="value" id="doveTotal">0</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 获胜者显示 -->
+                    <div class="winner-display" id="winnerDisplay"></div>
+                    
+                    <!-- 回合历史记录 -->
+                    <div class="round-history" id="roundHistory" style="display: none;">
+                        <h4>回合记录</h4>
+                        <div id="roundHistoryList"></div>
+                    </div>
+                    
+                    <!-- 游戏控制按钮组 -->
+                    <div class="game-controls">
+                        <button id="playHawkDoveBtn" class="btn">确认选择并查看结果</button>
+                        <button id="playHawkDoveAIBtn" class="btn btn-primary" style="display: none;">与电脑对战</button>
+                        <button id="nextRoundBtn" class="btn btn-success" style="display: none;">下一回合</button>
+                        <button id="resetHawkDoveBtn" class="btn btn-primary">重新开始</button>
+                    </div>
+                    
+                    <div id="aiThinking" style="display: none; margin-top: 20px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                        <p><i class="fas fa-brain"></i> AI正在思考中...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payoff-matrix card">
+                <h3 id="matrixTitle">受伤的损失小于获得食物报酬的鹰鸽游戏报酬矩阵</h3>
+                <table class="matrix-table" id="hawkDoveMatrix">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th colspan="2">鸽子 (玩家B)</th>
+                        </tr>
+                        <tr>
+                            <th>老鹰 (玩家A)</th>
+                            <th>硬策略 (鹰)</th>
+                            <th>软策略 (鸽)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrixBody">
+                        <!-- 矩阵内容将通过JavaScript动态更新 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i> 原神之家
+                </div>
+                <div class="copyright">
+                    &copy; 组员：项郑尹常、潘梓轩、易靖坤、黄日祥、周博
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="game.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserStatus();
+            
+            // 设置导航栏激活状态
+            const currentPage = window.location.pathname.split('/').pop() || 'hawk-dove-game.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 鹰鸽游戏逻辑
+            setupHawkDoveGame();
+        });
+    </script>
+</body>
+</html>
+[file content end]

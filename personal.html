@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博弈游戏网站 - 个人中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    博弈游戏
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">首页</a></li>
+                    <li><a href="register.html" class="nav-link">注册</a></li>
+                    <li><a href="personal.html" class="nav-link active">个人中心</a></li>
+                    <li><a href="boxed-pigs-game.html" class="nav-link">大猪怕小猪</a></li>
+                    <li><a href="hawk-dove-game.html" class="nav-link">鹰鸽游戏</a></li>
+                    <li><a href="section.html" class="nav-link">社交互惠量表</a></li>
+                </ul>
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay">未登录</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 个人中心内容 -->
+    <section id="personal">
+        <div class="container">
+            <div class="page-header">
+                <h1>个人中心</h1>
+                <p>查看您的游戏数据与积分</p>
+            </div>
+            
+            <div class="card">
+                <div class="profile-header">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileUsername">未登录用户</h2>
+                        <p id="profileEmail">请先注册或登录</p>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 id="totalPoints">0</h3>
+                        <p>总积分</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-gamepad"></i>
+                        <h3 id="gamesPlayed">0</h3>
+                        <p>游戏次数</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <h3 id="wins">0</h3>
+                        <p>获胜次数</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-award"></i>
+                        <h3 id="rank">未排名</h3>
+                        <p>当前排名</p>
+                    </div>
+                </div>
+                
+                <!-- 社交互惠量表历史记录 -->
+                <div id="srrsHistoryContainer" style="margin-top: 40px; display: none;">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 20px;">社交互惠量表评估历史</h3>
+                    <div id="srrsHistoryList">
+                        <!-- 历史记录将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <button id="logoutBtn" class="btn">退出登录</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i> 原神之家
+                </div>
+                <div class="copyright">
+                    &copy; 组员：项郑尹常、潘梓轩、易靖坤、黄日祥、周博
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="game.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserStatus();
+            updateProfile();
+            
+            // 设置导航栏激活状态
+            const currentPage = window.location.pathname.split('/').pop() || 'personal.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 退出登录
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                logoutUser();
+                window.location.href = 'index.html';
+            });
+            
+            // 导出个人数据按钮
+            document.getElementById('exportUserDataBtn').addEventListener('click', function() {
+                exportUserData();
+            });
+        });
+        
+        // 导出个人数据函数
+        function exportUserData() {
+            const savedUser = localStorage.getItem('gameUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                
+                // 创建导出数据对象
+                const exportData = {
+                    exportDate: new Date().toISOString(),
+                    userInfo: {
+                        username: user.username,
+                        email: user.email,
+                        totalPoints: user.totalPoints,
+                        gamesPlayed: user.gamesPlayed,
+                        wins: user.wins,
+                        rank: user.rank
+                    },
+                    srrsSurveys: user.srrsSurveys || []
+                };
+                
+                // 转换为JSON字符串
+                const dataStr = JSON.stringify(exportData, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                // 生成文件名
+                const fileName = `博弈游戏_个人数据_${user.username}_${new Date().toISOString().split('T')[0]}.json`;
+                
+                // 使用FileSaver.js下载文件
+                saveAs(dataBlob, fileName);
+                
+                alert('个人数据导出成功！');
+            } else {
+                alert('请先登录！');
+            }
+        }
+    </script>
+</body>
+</html>

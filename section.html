@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博弈游戏网站 - 社交互惠量表</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入FileSaver.js用于文件下载 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    博弈游戏
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">首页</a></li>
+                    <li><a href="register.html" class="nav-link">注册</a></li>
+                    <li><a href="personal.html" class="nav-link">个人中心</a></li>
+                    <li><a href="boxed-pigs-game.html" class="nav-link">大猪怕小猪</a></li>
+                    <li><a href="hawk-dove-game.html" class="nav-link">鹰鸽游戏</a></li>
+                    <li><a href="section.html" class="nav-link active">社交互惠量表</a></li>
+                </ul>
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay">未登录</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 调查内容 -->
+    <section id="srrs-survey">
+        <div class="container">
+            <div class="page-header">
+                <h1>社交互惠反应量表（SRRS）</h1>
+                <p>评估儿童的社交互惠能力，了解孩子的社交发展状况</p>
+            </div>
+            
+            <div class="survey-instructions card">
+                <h3><i class="fas fa-info-circle"></i> 填写说明</h3>
+                <ul>
+                    <li>请父母或者长期与孩子生活在一起并且熟悉孩子的其他成人来评估孩子。</li>
+                    <li>请尽量完成每一道题（共有22题）。</li>
+                    <li>计分方式：根据孩子近期行为作为评量标准，在程度栏"1---没有""2---有时""3---经常""4---总是"中圈出最能表现儿童行为的选项。</li>
+                    <li>填写完成后，点击"提交评估"按钮保存结果。</li>
+                    <li><strong>新功能：</strong>提交评估后，您可以下载评估结果的JSON文件或Excel文件。</li>
+                </ul>
+            </div>
+            
+            <div class="survey-form card">
+                <form id="srrsForm">
+                    <div class="survey-section">
+                        <h3>基本信息</h3>
+                        <div class="info-group">
+                            <div class="info-field">
+                                <label for="childName">1. 小朋友姓名：</label>
+                                <input type="text" id="childName" class="form-control" placeholder="请输入小朋友姓名" required>
+                            </div>
+                            
+                            <div class="info-field">
+                                <label>2. 孩子的性别：</label>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="genderMale" name="gender" value="男" required>
+                                        <label for="genderMale">男</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="genderFemale" name="gender" value="女" required>
+                                        <label for="genderFemale">女</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-field">
+                                <label>3. 您孩子的年龄段：</label>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="age2-4" name="age" value="2~4" required>
+                                        <label for="age2-4">2~4</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="age5-7" name="age" value="5~7" required>
+                                        <label for="age5-7">5~7</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="age8-10" name="age" value="8~10" required>
+                                        <label for="age8-10">8~10</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="age11-15" name="age" value="11~15" required>
+                                        <label for="age11-15">11~15</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-field">
+                                <label>4. 填表人与小朋友的关系：</label>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="relationParent" name="relation" value="父母" required>
+                                        <label for="relationParent">父母</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="relationGrandparent" name="relation" value="祖父母" required>
+                                        <label for="relationGrandparent">祖父母</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="relationRelative" name="relation" value="亲戚" required>
+                                        <label for="relationRelative">亲戚</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="survey-section">
+                        <h3>评估题目</h3>
+                        <p style="margin-bottom: 20px; color: #666;">请根据孩子近期行为，选择最符合的选项：</p>
+                        
+                        <!-- 问题将通过JavaScript动态生成 -->
+                        <div id="questionsContainer"></div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button type="submit" class="btn btn-success" style="padding: 15px 40px; font-size: 1.2rem;">
+                            <i class="fas fa-check-circle"></i> 提交评估
+                        </button>
+                        <button type="button" id="resetSurveyBtn" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.2rem; margin-left: 20px;">
+                            <i class="fas fa-redo"></i> 重新填写
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 结果显示区域（初始隐藏） -->
+            <div id="surveyResult" class="survey-result card" style="display: none;">
+                <h3><i class="fas fa-chart-bar"></i> 评估结果</h3>
+                <div id="resultSummary" class="result-summary">
+                    <!-- 结果摘要将通过JavaScript动态生成 -->
+                </div>
+                
+                <!-- 下载按钮区域 -->
+                <div class="download-buttons" style="margin-top: 30px; text-align: center; padding: 20px; background-color: #f8f9fa; border-radius: 10px;">
+                    <h4 style="margin-bottom: 15px; color: var(--secondary-color);">下载评估结果</h4>
+                    <p style="margin-bottom: 20px; color: #666;">您可以将评估结果下载为文件，方便保存和分享。</p>
+                    
+                    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                        <button id="downloadJsonBtn" class="btn btn-success">
+                            <i class="fas fa-file-code"></i> 下载JSON文件
+                        </button>
+                        <button id="downloadExcelBtn" class="btn btn-primary">
+                            <i class="fas fa-file-excel"></i> 下载Excel文件
+                        </button>
+                        <button id="downloadPdfBtn" class="btn btn-primary">
+                            <i class="fas fa-file-pdf"></i> 下载PDF报告
+                        </button>
+                        <button id="downloadTextBtn" class="btn">
+                            <i class="fas fa-file-alt"></i> 下载文本文件
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                        <p><i class="fas fa-info-circle"></i> JSON文件包含完整的评估数据，适合程序读取。Excel文件适合在电子表格中查看和分析。</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button id="viewDetailsBtn" class="btn">
+                        <i class="fas fa-list"></i> 查看详细结果
+                    </button>
+                    <button id="newSurveyBtn" class="btn btn-primary" style="margin-left: 20px;">
+                        <i class="fas fa-plus"></i> 开始新的评估
+                    </button>
+                </div>
+                
+                <div id="detailedResults" style="display: none; margin-top: 30px;">
+                    <h4>详细结果</h4>
+                    <div id="detailedResultsContent">
+                        <!-- 详细结果将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 历史记录区域 -->
+            <div id="surveyHistory" class="survey-history card" style="display: none;">
+                <h3><i class="fas fa-history"></i> 历史评估记录</h3>
+                <div class="history-actions" style="margin-bottom: 20px;">
+                    <button id="exportAllHistoryBtn" class="btn btn-success">
+                        <i class="fas fa-download"></i> 导出所有历史记录
+                    </button>
+                    <button id="importHistoryBtn" class="btn btn-primary" style="margin-left: 10px;">
+                        <i class="fas fa-upload"></i> 导入历史记录
+                    </button>
+                    <button id="compareSelectedBtn" class="btn" style="margin-left: 10px; display: none;">
+                        <i class="fas fa-exchange-alt"></i> 对比选中记录
+                    </button>
+                </div>
+                
+                <!-- 文件上传区域（初始隐藏） -->
+                <div id="uploadArea" style="display: none; margin-bottom: 20px; padding: 20px; background-color: #f8f9fa; border-radius: 10px; border: 2px dashed #ddd;">
+                    <h4 style="margin-bottom: 15px; color: var(--secondary-color);">上传JSON文件</h4>
+                    <p style="margin-bottom: 15px; color: #666;">请选择之前下载的JSON文件进行导入：</p>
+                    <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                        <input type="file" id="jsonFileInput" accept=".json" style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        <button id="processUploadBtn" class="btn btn-success">
+                            <i class="fas fa-upload"></i> 处理上传
+                        </button>
+                        <button id="cancelUploadBtn" class="btn">
+                            <i class="fas fa-times"></i> 取消
+                        </button>
+                    </div>
+                    <div id="uploadStatus" style="margin-top: 15px; display: none;">
+                        <!-- 上传状态将通过JavaScript动态更新 -->
+                    </div>
+                </div>
+                
+                <div id="surveyHistoryList">
+                    <!-- 历史记录将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <!-- 对比模态框 -->
+            <div id="compareModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+                <div style="background-color: white; padding: 30px; border-radius: 10px; max-width: 1200px; width: 95%; max-height: 90vh; overflow-y: auto;">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 20px; text-align: center;">评估结果对比</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                        <div id="compareTitle1" style="font-weight: bold; color: var(--primary-color);"></div>
+                        <div id="compareTitle2" style="font-weight: bold; color: var(--accent-color);"></div>
+                    </div>
+                    
+                    <div id="compareContent" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <!-- 左侧：第一个记录 -->
+                        <div id="compareLeft" style="border-right: 1px solid #ddd; padding-right: 20px;">
+                            <div id="compareLeftContent"></div>
+                        </div>
+                        <!-- 右侧：第二个记录 -->
+                        <div id="compareRight" style="padding-left: 20px;">
+                            <div id="compareRightContent"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 对比摘要 -->
+                    <div id="compareSummary" style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 10px; display: none;">
+                        <h4 style="margin-bottom: 15px; color: var(--secondary-color);">对比摘要</h4>
+                        <div id="compareSummaryContent"></div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button id="closeCompareModalBtn" class="btn btn-primary">关闭</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 添加上传成功后的模态框 -->
+            <div id="uploadSuccessModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+                <div style="background-color: white; padding: 30px; border-radius: 10px; max-width: 500px; width: 90%;">
+                    <h3 style="color: var(--success-color); margin-bottom: 15px;"><i class="fas fa-check-circle"></i> 导入成功</h3>
+                    <div id="uploadSuccessContent" style="margin-bottom: 20px;">
+                        <!-- 成功内容将通过JavaScript动态生成 -->
+                    </div>
+                    <div style="text-align: right;">
+                        <button id="closeUploadModalBtn" class="btn btn-primary">确定</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i> 原神之家
+                </div>
+                <div class="copyright">
+                    &copy; 组员：项郑尹常、潘梓轩、易靖坤、黄日祥、周博
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="game.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserStatus();
+            
+            // 设置导航栏激活状态
+            const currentPage = window.location.pathname.split('/').pop() || 'section.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 社交互惠量表逻辑
+            setupSRRSSurvey();
+            
+            // 显示历史记录
+            showSurveyHistory();
+            
+            // 导出所有历史记录按钮
+            document.getElementById('exportAllHistoryBtn').addEventListener('click', function() {
+                exportAllSurveyHistory();
+            });
+            
+            // 导入历史记录按钮
+            document.getElementById('importHistoryBtn').addEventListener('click', function() {
+                document.getElementById('uploadArea').style.display = 'block';
+                this.style.display = 'none';
+                document.getElementById('exportAllHistoryBtn').style.display = 'none';
+                document.getElementById('compareSelectedBtn').style.display = 'none';
+            });
+            
+            // 取消上传按钮
+            document.getElementById('cancelUploadBtn').addEventListener('click', function() {
+                document.getElementById('uploadArea').style.display = 'none';
+                document.getElementById('importHistoryBtn').style.display = 'inline-block';
+                document.getElementById('exportAllHistoryBtn').style.display = 'inline-block';
+                document.getElementById('compareSelectedBtn').style.display = 'inline-block';
+                document.getElementById('jsonFileInput').value = '';
+                document.getElementById('uploadStatus').style.display = 'none';
+            });
+            
+            // 处理上传按钮
+            document.getElementById('processUploadBtn').addEventListener('click', function() {
+                processJsonUpload();
+            });
+            
+            // 关闭上传成功模态框
+            document.getElementById('closeUploadModalBtn').addEventListener('click', function() {
+                document.getElementById('uploadSuccessModal').style.display = 'none';
+            });
+            
+            // 关闭对比模态框
+            document.getElementById('closeCompareModalBtn').addEventListener('click', function() {
+                document.getElementById('compareModal').style.display = 'none';
+                // 清除所有选中的复选框
+                document.querySelectorAll('.compare-checkbox').forEach(cb => {
+                    cb.checked = false;
+                });
+            });
+            
+            // 对比选中记录按钮
+            document.getElementById('compareSelectedBtn').addEventListener('click', function() {
+                const selectedSurveys = [];
+                document.querySelectorAll('.compare-checkbox:checked').forEach(cb => {
+                    selectedSurveys.push(cb.getAttribute('data-id'));
+                });
+                
+                if (selectedSurveys.length !== 2) {
+                    alert('请选择两个评估记录进行对比！');
+                    return;
+                }
+                
+                showCompareModal(selectedSurveys[0], selectedSurveys[1]);
+            });
+        });
+        
+        // 导出所有历史记录
+        function exportAllSurveyHistory() {
+            const savedUser = localStorage.getItem('gameUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                const surveys = user.srrsSurveys || [];
+                
+                if (surveys.length === 0) {
+                    alert('没有历史评估记录可以导出！');
+                    return;
+                }
+                
+                // 创建包含所有历史记录的数据对象
+                const exportData = {
+                    exportDate: new Date().toISOString(),
+                    totalSurveys: surveys.length,
+                    surveys: surveys
+                };
+                
+                // 转换为JSON字符串
+                const dataStr = JSON.stringify(exportData, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                // 生成文件名
+                const fileName = `社交互惠量表_所有历史记录_${new Date().toISOString().split('T')[0]}.json`;
+                
+                // 使用FileSaver.js下载文件
+                saveAs(dataBlob, fileName);
+                
+                alert(`已成功导出 ${surveys.length} 条历史评估记录！`);
+            } else {
+                alert('请先登录！');
+            }
+        }
+        
+        // 处理JSON文件上传
+        function processJsonUpload() {
+            const fileInput = document.getElementById('jsonFileInput');
+            const file = fileInput.files[0];
+            const uploadStatus = document.getElementById('uploadStatus');
+            
+            if (!file) {
+                uploadStatus.innerHTML = '<div style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> 请选择一个JSON文件</div>';
+                uploadStatus.style.display = 'block';
+                return;
+            }
+            
+            // 检查文件扩展名
+            if (!file.name.toLowerCase().endsWith('.json')) {
+                uploadStatus.innerHTML = '<div style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> 请选择JSON格式的文件</div>';
+                uploadStatus.style.display = 'block';
+                return;
+            }
+            
+            uploadStatus.innerHTML = '<div style="color: var(--primary-color);"><i class="fas fa-spinner fa-spin"></i> 正在读取文件...</div>';
+            uploadStatus.style.display = 'block';
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const jsonData = JSON.parse(e.target.result);
+                    importSurveyHistory(jsonData);
+                } catch (error) {
+                    uploadStatus.innerHTML = `<div style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> 文件解析失败: ${error.message}</div>`;
+                }
+            };
+            
+            reader.onerror = function() {
+                uploadStatus.innerHTML = '<div style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> 文件读取失败</div>';
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        // 导入调查历史记录
+        function importSurveyHistory(jsonData) {
+            const uploadStatus = document.getElementById('uploadStatus');
+            const savedUser = localStorage.getItem('gameUser');
+            
+            if (!savedUser) {
+                uploadStatus.innerHTML = '<div style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> 请先登录！</div>';
+                return;
+            }
+            
+            const user = JSON.parse(savedUser);
+            let importedCount = 0;
+            let duplicateCount = 0;
+            
+            // 检查数据结构
+            if (!jsonData) {
+                uploadStatus.innerHTML = '<div style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> 文件内容为空</div>';
+                return;
+            }
+            
+            // 初始化srrsSurveys数组
+            if (!user.srrsSurveys) {
+                user.srrsSurveys = [];
+            }
+            
+            // 确定数据格式
+            let surveysToImport = [];
+            
+            if (jsonData.surveys && Array.isArray(jsonData.surveys)) {
+                // 格式：包含surveys数组的导出文件
+                surveysToImport = jsonData.surveys;
+            } else if (jsonData.childName && jsonData.answers) {
+                // 格式：单个评估结果
+                surveysToImport = [jsonData];
+            } else {
+                uploadStatus.innerHTML = '<div style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> 文件格式不正确</div>';
+                return;
+            }
+            
+            // 导入每条记录
+            surveysToImport.forEach(survey => {
+                // 检查必要字段
+                if (!survey.childName || !survey.answers || !Array.isArray(survey.answers)) {
+                    return; // 跳过无效记录
+                }
+                
+                // 检查是否已存在相同的记录（通过ID或内容判断）
+                const existingIndex = user.srrsSurveys.findIndex(s => 
+                    s.id === survey.id || 
+                    (s.childName === survey.childName && s.date === survey.date)
+                );
+                
+                if (existingIndex === -1) {
+                    // 为新记录生成ID（如果原ID已存在则重新生成）
+                    if (!survey.id || user.srrsSurveys.some(s => s.id === survey.id)) {
+                        survey.id = Date.now() + Math.floor(Math.random() * 1000);
+                    }
+                    
+                    // 确保有日期
+                    if (!survey.date) {
+                        survey.date = new Date().toLocaleString('zh-CN');
+                    }
+                    
+                    user.srrsSurveys.push(survey);
+                    importedCount++;
+                } else {
+                    duplicateCount++;
+                }
+            });
+            
+            // 保存到本地存储
+            localStorage.setItem('gameUser', JSON.stringify(user));
+            
+            // 显示导入结果
+            showUploadSuccess(importedCount, duplicateCount);
+            
+            // 更新显示
+            showSurveyHistory();
+            
+            // 隐藏上传区域，恢复按钮
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('importHistoryBtn').style.display = 'inline-block';
+            document.getElementById('exportAllHistoryBtn').style.display = 'inline-block';
+            document.getElementById('compareSelectedBtn').style.display = 'inline-block';
+            document.getElementById('jsonFileInput').value = '';
+            document.getElementById('uploadStatus').style.display = 'none';
+        }
+        
+        // 显示上传成功信息
+        function showUploadSuccess(importedCount, duplicateCount) {
+            const successContent = document.getElementById('uploadSuccessContent');
+            const modal = document.getElementById('uploadSuccessModal');
+            
+            if (importedCount === 0 && duplicateCount === 0) {
+                successContent.innerHTML = `
+                    <p><i class="fas fa-exclamation-triangle"></i> 没有找到有效的评估记录。</p>
+                    <p>请确保上传的文件是有效的JSON格式且包含评估数据。</p>
+                `;
+            } else {
+                successContent.innerHTML = `
+                    <p><i class="fas fa-check-circle"></i> 导入完成！</p>
+                    <p>成功导入: <strong>${importedCount}</strong> 条记录</p>
+                    <p>跳过重复: <strong>${duplicateCount}</strong> 条记录</p>
+                    ${importedCount > 0 ? '<p>您可以在历史记录中查看导入的评估结果。</p>' : ''}
+                `;
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        // 修改后的showSurveyHistory函数，添加对比功能
+        function showSurveyHistory() {
+            const savedUser = localStorage.getItem('gameUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                const surveys = user.srrsSurveys || [];
+                
+                const historyList = document.getElementById('surveyHistoryList');
+                const historyContainer = document.getElementById('surveyHistory');
+                const compareBtn = document.getElementById('compareSelectedBtn');
+                
+                if (surveys.length > 0 && historyList && historyContainer) {
+                    historyContainer.style.display = 'block';
+                    historyList.innerHTML = '';
+                    
+                    // 显示对比按钮
+                    compareBtn.style.display = 'inline-block';
+                    
+                    // 按日期倒序排列
+                    surveys.sort((a, b) => b.id - a.id);
+                    
+                    surveys.forEach(survey => {
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <div style="display: flex; align-items: flex-start;">
+                                <div style="margin-right: 10px;">
+                                    <input type="checkbox" class="compare-checkbox" data-id="${survey.id}" data-childname="${survey.childName}" data-date="${survey.date}">
+                                </div>
+                                <div style="flex: 1;">
+                                    <div class="history-header">
+                                        <div class="history-date">${survey.date} - ${survey.childName} (${survey.gender}, ${survey.age})</div>
+                                        <div class="history-total">总分: ${survey.totalScore} (均分: ${survey.averageScore})</div>
+                                    </div>
+                                    <div>填表人: ${survey.relation}</div>
+                                    <div style="margin-top: 10px;">
+                                        <button class="btn" onclick="viewSurveyResult(${survey.id})" style="padding: 5px 10px; font-size: 0.9rem;">
+                                            <i class="fas fa-eye"></i> 查看详情
+                                        </button>
+                                        <button class="btn btn-primary" onclick="deleteSurveyResult(${survey.id})" style="padding: 5px 10px; font-size: 0.9rem; margin-left: 10px;">
+                                            <i class="fas fa-trash"></i> 删除
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        historyList.appendChild(historyItem);
+                    });
+                    
+                    // 限制只能选择两个复选框进行对比
+                    document.querySelectorAll('.compare-checkbox').forEach(cb => {
+                        cb.addEventListener('change', function() {
+                            const checkedBoxes = document.querySelectorAll('.compare-checkbox:checked');
+                            if (checkedBoxes.length > 2) {
+                                this.checked = false;
+                                alert('最多只能选择两个记录进行对比！');
+                            }
+                        });
+                    });
+                } else if (historyContainer) {
+                    historyContainer.style.display = 'none';
+                    compareBtn.style.display = 'none';
+                }
+            }
+        }
+        
+        // 显示对比模态框
+        function showCompareModal(surveyId1, surveyId2) {
+            const savedUser = localStorage.getItem('gameUser');
+            if (!savedUser) {
+                alert('请先登录！');
+                return;
+            }
+            
+            const user = JSON.parse(savedUser);
+            const surveys = user.srrsSurveys || [];
+            
+            const survey1 = surveys.find(s => s.id == surveyId1);
+            const survey2 = surveys.find(s => s.id == surveyId2);
+            
+            if (!survey1 || !survey2) {
+                alert('未找到选中的评估记录！');
+                return;
+            }
+            
+            // 设置标题
+            document.getElementById('compareTitle1').innerHTML = `${survey1.childName} - ${survey1.date}`;
+            document.getElementById('compareTitle2').innerHTML = `${survey2.childName} - ${survey2.date}`;
+            
+            // 生成对比内容
+            generateCompareContent(survey1, survey2);
+            
+            // 显示模态框
+            document.getElementById('compareModal').style.display = 'flex';
+        }
+        
+        // 生成对比内容
+        function generateCompareContent(survey1, survey2) {
+            // 生成左侧内容
+            const leftContent = document.getElementById('compareLeftContent');
+            leftContent.innerHTML = generateSurveyHTML(survey1, true);
+            
+            // 生成右侧内容
+            const rightContent = document.getElementById('compareRightContent');
+            rightContent.innerHTML = generateSurveyHTML(survey2, false);
+            
+            // 生成对比摘要
+            generateCompareSummary(survey1, survey2);
+        }
+        
+        // 生成单个调查结果的HTML
+        function generateSurveyHTML(survey, isLeft) {
+            const colorClass = isLeft ? 'primary' : 'accent';
+            const color = isLeft ? 'var(--primary-color)' : 'var(--accent-color)';
+            
+            let html = `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: ${color}; margin-bottom: 10px;">基本信息</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <div><strong>孩子姓名：</strong>${survey.childName}</div>
+                        <div><strong>评估日期：</strong>${survey.date}</div>
+                        <div><strong>性别：</strong>${survey.gender}</div>
+                        <div><strong>年龄段：</strong>${survey.age}</div>
+                        <div><strong>填表人：</strong>${survey.relation}</div>
+                        <div><strong>总分：</strong>${survey.totalScore}</div>
+                        <div><strong>平均分：</strong>${survey.averageScore}</div>
+                    </div>
+                </div>
+            `;
+            
+            // 添加详细得分表
+            html += `
+                <div>
+                    <h4 style="color: ${color}; margin-bottom: 10px;">详细得分</h4>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left; width: 50%;">题目</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">原始分</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: center;">调整分</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            survey.answers.forEach(answer => {
+                html += `
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 8px;">${answer.id}. ${answer.text}</td>
+                        <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">${answer.answer}</td>
+                        <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">${answer.adjustedScore}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            return html;
+        }
+        
+        // 生成对比摘要
+        function generateCompareSummary(survey1, survey2) {
+            const summaryContainer = document.getElementById('compareSummary');
+            const summaryContent = document.getElementById('compareSummaryContent');
+            
+            // 计算各项差异
+            const totalDiff = survey2.totalScore - survey1.totalScore;
+            const avgDiff = parseFloat(survey2.averageScore) - parseFloat(survey1.averageScore);
+            
+            // 计算正面和负面项目的差异
+            const positiveAnswers1 = survey1.answers.filter(a => a.positive);
+            const negativeAnswers1 = survey1.answers.filter(a => !a.positive);
+            const positiveAnswers2 = survey2.answers.filter(a => a.positive);
+            const negativeAnswers2 = survey2.answers.filter(a => !a.positive);
+            
+            const positiveScore1 = positiveAnswers1.reduce((sum, a) => sum + a.adjustedScore, 0);
+            const negativeScore1 = negativeAnswers1.reduce((sum, a) => sum + a.adjustedScore, 0);
+            const positiveScore2 = positiveAnswers2.reduce((sum, a) => sum + a.adjustedScore, 0);
+            const negativeScore2 = negativeAnswers2.reduce((sum, a) => sum + a.adjustedScore, 0);
+            
+            const positiveDiff = positiveScore2 - positiveScore1;
+            const negativeDiff = negativeScore2 - negativeScore1;
+            
+            // 生成摘要HTML
+            let summaryHTML = `
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                    <div style="padding: 10px; background-color: #e8f4fc; border-radius: 5px;">
+                        <div style="font-weight: bold; color: var(--secondary-color); margin-bottom: 5px;">总分变化</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: ${totalDiff >= 0 ? 'var(--success-color)' : 'var(--accent-color)'};">${totalDiff >= 0 ? '+' : ''}${totalDiff}</div>
+                    </div>
+                    <div style="padding: 10px; background-color: #e8f4fc; border-radius: 5px;">
+                        <div style="font-weight: bold; color: var(--secondary-color); margin-bottom: 5px;">平均分变化</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: ${avgDiff >= 0 ? 'var(--success-color)' : 'var(--accent-color)'};">${avgDiff >= 0 ? '+' : ''}${avgDiff.toFixed(2)}</div>
+                    </div>
+                    <div style="padding: 10px; background-color: #e8f4fc; border-radius: 5px;">
+                        <div style="font-weight: bold; color: var(--secondary-color); margin-bottom: 5px;">正面项目变化</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: ${positiveDiff >= 0 ? 'var(--success-color)' : 'var(--accent-color)'};">${positiveDiff >= 0 ? '+' : ''}${positiveDiff}</div>
+                    </div>
+                    <div style="padding: 10px; background-color: #e8f4fc; border-radius: 5px;">
+                        <div style="font-weight: bold; color: var(--secondary-color); margin-bottom: 5px;">负面项目变化</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: ${negativeDiff >= 0 ? 'var(--success-color)' : 'var(--accent-color)'};">${negativeDiff >= 0 ? '+' : ''}${negativeDiff}</div>
+                    </div>
+                </div>
+            `;
+            
+            // 如果有日期信息，可以计算时间间隔
+            if (survey1.date && survey2.date) {
+                const date1 = new Date(survey1.date);
+                const date2 = new Date(survey2.date);
+                const timeDiff = Math.abs(date2 - date1);
+                const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                
+                summaryHTML += `
+                    <div style="margin-top: 15px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+                        <div style="font-weight: bold; color: var(--secondary-color); margin-bottom: 5px;">评估时间间隔</div>
+                        <div>${daysDiff} 天</div>
+                    </div>
+                `;
+            }
+            
+            summaryContent.innerHTML = summaryHTML;
+            summaryContainer.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
